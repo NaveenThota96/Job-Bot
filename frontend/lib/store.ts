@@ -155,11 +155,11 @@ export const useCredentialStore = create<CredentialState>((set) => ({
 
 interface UIState {
   sidebarOpen: boolean
-  theme: "light" | "dark"
+  theme: "light" | "dark" | "system"
   toasts: Toast[]
   setSidebarOpen: (open: boolean) => void
   toggleSidebar: () => void
-  setTheme: (theme: "light" | "dark") => void
+  setTheme: (theme: "light" | "dark" | "system") => void
   addToast: (toast: Omit<Toast, "id">) => void
   removeToast: (id: string) => void
 }
@@ -182,7 +182,10 @@ export const useUIStore = create<UIState>()(
       toggleSidebar: () => set((state) => ({ sidebarOpen: !state.sidebarOpen })),
       setTheme: (theme) => {
         if (typeof window !== "undefined") {
-          document.documentElement.classList.toggle("dark", theme === "dark")
+          const dark =
+            theme === "dark" ||
+            (theme === "system" && window.matchMedia("(prefers-color-scheme: dark)").matches)
+          document.documentElement.classList.toggle("dark", dark)
         }
         set({ theme })
       },
