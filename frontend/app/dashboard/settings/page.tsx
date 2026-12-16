@@ -3,6 +3,7 @@
 import { useState } from "react"
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
 import { Button } from "@/components/ui/button"
+import { Badge } from "@/components/ui/badge"
 import { Input } from "@/components/ui/input"
 import { Label } from "@/components/ui/label"
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select"
@@ -505,7 +506,7 @@ function SkillTagManager({ skills, onChange, placeholder }: { skills: string[]; 
   )
 }
 
-function ThemeOption({ value, selected, onClick }: { value: string; selected: boolean; onClick: () => void }) {
+function ThemeOption({ selected, onClick, children }: { value: string; selected: boolean; onClick: () => void; children?: React.ReactNode }) {
   return (
     <button
       onClick={onClick}
@@ -514,7 +515,7 @@ function ThemeOption({ value, selected, onClick }: { value: string; selected: bo
         selected ? "border-primary bg-primary/5" : "border-muted hover:border-primary/50"
       )}
     >
-      <slot />
+      {children}
     </button>
   )
 }
