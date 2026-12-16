@@ -3,7 +3,7 @@
   "build": {
     "builder": "DOCKERFILE",
     "dockerfilePath": "frontend/Dockerfile",
-    "buildContext": "frontend"
+    "context": "frontend"
   },
   "deploy": {
     "startCommand": "node server.js",
