@@ -220,7 +220,7 @@ export default function DashboardPage() {
               </div>
             </div>
 
-            {stats?.top_portals.length > 0 && (
+            {stats?.top_portals && stats.top_portals.length > 0 && (
               <div>
                 <h4 className="text-sm font-medium mb-3">Top Portals</h4>
                 <div className="space-y-2">

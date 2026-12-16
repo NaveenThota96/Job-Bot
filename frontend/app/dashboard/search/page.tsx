@@ -14,11 +14,13 @@ import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@
 import { cn, getMatchScoreColor, getMatchScoreBg } from "@/lib/utils"
 import {
   Search,
+  Upload,
+  Key,
   Filter,
   RefreshCw,
   Play,
   Pause,
-  Stop,
+  Square as Stop,
   Target,
   Briefcase,
   MapPin,
@@ -93,7 +95,7 @@ export default function SearchPage() {
       }))
     }
     if (preferences?.locations?.[0]) {
-      setCriteria((prev) => ({ ...prev, location: preferences.locations[0] }))
+      setCriteria((prev) => ({ ...prev, location: preferences.locations![0] }))
     }
     if (preferences?.remote_preference) {
       setCriteria((prev) => ({ ...prev, remote: preferences.remote_preference }))
@@ -522,7 +524,7 @@ export default function SearchPage() {
   )
 }
 
-function StatBox({ label, value, icon: Icon, color }: { label: string; value: number; icon: React.ComponentType<{ className?: string }>; color: string }) {
+function StatBox({ label, value, icon: Icon, color }: { label: string; value: number | string; icon: React.ComponentType<{ className?: string }>; color: string }) {
   const colors = {
     blue: "text-blue-600 bg-blue-100 dark:bg-blue-900/30",
     green: "text-green-600 bg-green-100 dark:bg-green-900/30",

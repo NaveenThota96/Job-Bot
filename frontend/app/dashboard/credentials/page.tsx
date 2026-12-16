@@ -75,7 +75,7 @@ export default function CredentialsPage() {
     try {
       if (editingCredential) {
         await credentialsApi.update(editingCredential.id, { password: formData.password, is_active: true })
-        updateCredential(editingCredential.id, { password_encrypted: "updated", is_active: true })
+        updateCredential(editingCredential.id, { is_active: true })
       } else {
         const res = await credentialsApi.create({
           portal: formData.portal as PortalType,
